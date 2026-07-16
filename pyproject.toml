@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools==78.1.1", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matcascade"
+version = "1.0.0"
+description = "Hierarchical multi-model materials screening and validation"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  {name = "Hongwei Du"},
+  {name = "Dingyang Lv"},
+  {name = "Baole Wei"},
+  {name = "Yongheng Li"},
+  {name = "Ziheng Lu"},
+]
+dependencies = []
+
+[project.optional-dependencies]
+analysis = ["numpy>=1.26", "pandas>=2.0", "matplotlib>=3.8", "scipy>=1.11"]
+structures = ["pymatgen>=2024.1", "ase>=3.23"]
+test = [
+  "pytest>=8",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "scipy>=1.11",
+  "pymatgen>=2024.1",
+  "ase>=3.23",
+]
+full = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "matplotlib>=3.8",
+  "scipy>=1.11",
+  "pymatgen>=2024.1",
+  "ase>=3.23",
+  "tqdm>=4.66",
+  "mp-api>=0.41",
+]
+
+[project.scripts]
+matcascade = "matcascade.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]

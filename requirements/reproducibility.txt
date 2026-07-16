@@ -1,0 +1,13 @@
+# Direct dependency pins for the processed-data audit and test suite.
+# Tested with CPython 3.11.13 and 3.13.5 on 2026-07-16; Python >=3.11 is required.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.16.3
+matplotlib==3.10.8
+pymatgen==2026.5.4
+pymatgen-core==2026.5.18
+ase==3.27.0
+pytest==9.1.1
+ruff==0.15.22
+setuptools==78.1.1
+wheel==0.45.1

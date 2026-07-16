@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: >-
+  If you use MatCascade or its submission dataset, please cite the associated
+  article and the archived software release.
+title: MatCascade
+type: software
+version: 1.0.0
+date-released: 2026-07-16
+repository-code: https://github.com/dhw059/MatCascade
+authors:
+  - family-names: Du
+    given-names: Hongwei
+  - family-names: Lv
+    given-names: Dingyang
+  - family-names: Wei
+    given-names: Baole
+  - family-names: Li
+    given-names: Yongheng
+  - family-names: Lu
+    given-names: Ziheng
+keywords:
+  - solid-state electrolytes
+  - materials screening
+  - machine learning potentials
+  - ionic transport
+  - reproducibility
+preferred-citation:
+  type: article
+  title: >-
+    A Hierarchical Synergistic Deep Learning Framework Integrating
+    Composition, Structure, and Ionic Transport for Solid-State Electrolyte
+    Discovery
+  year: 2026
+  authors:
+    - family-names: Du
+      given-names: Hongwei
+    - family-names: Lv
+      given-names: Dingyang
+    - family-names: Wei
+      given-names: Baole
+    - family-names: Li
+      given-names: Yongheng
+    - family-names: Lu
+      given-names: Ziheng

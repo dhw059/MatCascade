@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+dist/
+build/
+.DS_Store
+*.log
+
+# Credentials and local execution settings
+.env
+.env.*
+!.env.example
+*token*
+*secret*
+*credentials*
+
+# Heavy computational outputs are intentionally excluded from the release.
+raw_data/
+trajectories/
+checkpoints/
+runs/
+scratch/
+*.traj
+*.extxyz
+WAVECAR
+CHGCAR
+vasprun.xml
+OUTCAR

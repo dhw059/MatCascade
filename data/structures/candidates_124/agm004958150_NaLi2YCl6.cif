@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_NaLi2YCl6
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   6.69798849
+_cell_length_b   6.69789257
+_cell_length_c   7.24593844
+_cell_angle_alpha   62.45845195
+_cell_angle_beta   62.46283020
+_cell_angle_gamma   59.99463507
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   NaLi2YCl6
+_chemical_formula_sum   'Na1 Li2 Y1 Cl6'
+_cell_volume   238.03018654
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Na  Na0  1  0.81227390  0.81233290  0.56300237  1
+  Li  Li1  1  0.51831407  0.51849371  0.44446100  1
+  Li  Li2  1  0.01403305  0.01372960  0.95867136  1
+  Y  Y3  1  0.32083585  0.32080427  0.03763132  1
+  Cl  Cl4  1  0.60146130  0.24225640  0.24718205  1
+  Cl  Cl5  1  0.24219913  0.90913511  0.24707159  1
+  Cl  Cl6  1  0.90907046  0.60141073  0.24722309  1
+  Cl  Cl7  1  0.38011747  0.73447891  0.75664716  1
+  Cl  Cl8  1  0.73444044  0.12869686  0.75677199  1
+  Cl  Cl9  1  0.12885132  0.38026250  0.75653907  1

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-07-16",
+  "purpose": "Machine-readable pins and artifact digests for the MatCascade submission snapshot",
+  "software": {
+    "lgdcnn": {
+      "repository": "https://github.com/dhw059/DeepModelFusion.git",
+      "commit": "0ebe59fca4f072bd9f6c002f2b95ea0ad511ec30",
+      "role": "composition-level formation-energy model",
+      "release_scope": "upstream code pin and prediction interface; exact submission checkpoint is external"
+    },
+    "densegnn": {
+      "repository": "https://github.com/dhw059/DenseGNN.git",
+      "commit": "d61502dcbc538a0110946473acce1765e621db04",
+      "role": "structure-sensitive static multi-property models",
+      "release_scope": "upstream code pin and prediction interface; exact submission checkpoints are external"
+    },
+    "mattersim": {
+      "repository": "https://github.com/microsoft/mattersim.git",
+      "commit": "5b1ee33b615faae41abd56581336827b2a1c49d3",
+      "role": "300 K transport pre-screen"
+    },
+    "crisp": {
+      "repository": "https://github.com/Indranil17/CRISP.git",
+      "commit": "232c6d6a7c467b6071b5ecc84c0c5a59ddbb3f4a",
+      "version": "1.1.4",
+      "role": "windowed multi-origin MSD analysis"
+    },
+    "cavd": {
+      "repository": "https://github.com/shuhebing/cavd.git",
+      "commit": "e5146e89a0cfdf35bcc5677808c9cc4ea96dae95",
+      "compatibility_patch": "environment/patches/cavd-modern-python.patch",
+      "compatibility_patch_sha256": "aa0444d656f7c2f0c2f7022b7646ca9768ca458ed0f43e65e5b15fd89a98c109",
+      "role": "void/channel analysis"
+    },
+    "materials_discovery_bvse": {
+      "repository": "https://github.com/FALL-ML/materials-discovery.git",
+      "commit": "c6fcc59aa6395a9358865a809095531975e916ce",
+      "compatibility_patch": "environment/patches/materials-discovery-modern-python.patch",
+      "compatibility_patch_sha256": "3d39929f6fff3077d9a51f2ecfbae169c6b188541403730002a2658adbca8b9f",
+      "role": "BVSE landscape and non-equivalent path analysis"
+    }
+  },
+  "external_artifacts": {
+    "mattersim_v1_5m_checkpoint": {
+      "expected_filename": "mattersim-v1.0.0-5M.pth",
+      "size_bytes": 91176875,
+      "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5",
+      "distributed_here": false
+    },
+    "final_transport_mlp_checkpoint": {
+      "public_alias": "manuscript_transport_mlp",
+      "size_bytes": 102097517,
+      "sha256": "bd1840d1488f3cd01d213970d9618a63f971590ad45e5e83bf5404d4b95d216a",
+      "distributed_here": false,
+      "note": "Digest identifies the exact external artifact used for the frozen transport/EFS outputs; public redistribution and loader identity require author approval."
+    },
+    "matscholar_element_embedding": {
+      "size_bytes": 449163,
+      "sha256": "eb8269d7997472727b36fa4a0d31b52fe1af91a95f5c0dc11ca03b113b911382",
+      "distributed_here": false
+    }
+  },
+  "unresolved_for_end_to_end_rerun": [
+    "Exact paper-specific L-G-DCNN checkpoint file/URL and SHA-256",
+    "Exact paper-specific DenseGNN property checkpoint files/URLs and SHA-256 values",
+    "Author-approved public location and loader identifier for the final transport MLP checkpoint",
+    "Licensed Alexandria/ICSD-derived source structures and exact production substitution-rule inventory"
+  ]
+}

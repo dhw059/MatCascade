@@ -1,0 +1,47 @@
+name: reproducibility
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements/reproducibility-lock.txt
+      - name: Install frozen reproducibility environment
+        run: python -m pip install -r requirements/reproducibility-lock.txt
+      - name: Install MatCascade
+        run: python -m pip install -e . --no-deps --no-build-isolation
+      - name: Compile Python sources
+        run: python -m compileall -q src scripts workflow tests
+      - name: Lint Python sources
+        run: python -m ruff check src scripts workflow tests
+      - name: Audit release integrity
+        run: python scripts/check_release.py
+      - name: Recompute processed manuscript results
+        run: python scripts/reproduce_processed_results.py
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Build distribution
+        run: python -m pip wheel . --no-deps --no-build-isolation --wheel-dir dist
+      - name: Smoke-test installed wheel
+        shell: bash
+        run: |
+          python -m venv /tmp/matcascade-wheel-test
+          /tmp/matcascade-wheel-test/bin/pip install --no-deps dist/matcascade-*.whl
+          /tmp/matcascade-wheel-test/bin/matcascade audit --repo .

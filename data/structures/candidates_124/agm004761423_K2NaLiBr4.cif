@@ -1,0 +1,42 @@
+# generated using pymatgen
+data_K2NaLiBr4
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   8.82179476
+_cell_length_b   8.82179644
+_cell_length_c   8.86981521
+_cell_angle_alpha   120.15986859
+_cell_angle_beta   120.15994722
+_cell_angle_gamma   89.84787041
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   K2NaLiBr4
+_chemical_formula_sum   'K4 Na2 Li2 Br8'
+_cell_volume   486.38985674
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.50000318  0.00000450  0.00000345  1
+  K  K1  1  0.49999856  0.00000007  0.49999735  1
+  K  K2  1  0.00000019  0.00000285  0.50000009  1
+  K  K3  1  0.50000085  0.49999604  0.99999969  1
+  Na  Na4  1  0.00000249  0.50000171  0.00000513  1
+  Na  Na5  1  0.99999551  0.49999539  0.49999187  1
+  Li  Li6  1  0.49999809  0.50000240  0.50000345  1
+  Li  Li7  1  0.99999451  0.00000028  0.99999647  1
+  Br  Br8  1  0.21610655  0.74965713  0.98275681  1
+  Br  Br9  1  0.75033836  0.28389876  0.51724315  1
+  Br  Br10  1  0.24965838  0.71609227  0.48275569  1
+  Br  Br11  1  0.78390994  0.25034304  0.01724529  1
+  Br  Br12  1  0.75861600  0.74249239  0.97240772  1
+  Br  Br13  1  0.75750387  0.74138406  0.52759418  1
+  Br  Br14  1  0.24249295  0.25862264  0.47240624  1
+  Br  Br15  1  0.24137957  0.25750747  0.02759444  1

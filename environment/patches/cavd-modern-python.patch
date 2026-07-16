@@ -1,0 +1,77 @@
+diff --git a/cavd/local_environment.py b/cavd/local_environment.py
+index 501f127..6e67611 100644
+--- a/cavd/local_environment.py
++++ b/cavd/local_environment.py
+@@ -61,10 +61,17 @@ class CifParser_new(CifParser):
+     def __init__(self, filename, occupancy_tolerance=1., site_tolerance=1e-4):
+         self._occupancy_tolerance = occupancy_tolerance
+         self._site_tolerance = site_tolerance
++        self._frac_tolerance = 1e-4
++        self._check_cif = True
++        self._comp_tol = 0.01
+         if isinstance(filename, six.string_types):
+             self._cif = CifFile.from_file(filename)
+         else:
+-            self._cif = CifFile.from_string(filename.read())
++            cif_text = filename.read()
++            if hasattr(CifFile, "from_string"):
++                self._cif = CifFile.from_string(cif_text)
++            else:
++                self._cif = CifFile.from_str(cif_text)
+ 
+         # store if CIF contains features from non-core CIF dictionaries
+         # e.g. magCIF
+@@ -128,6 +135,12 @@ class CifParser_new(CifParser):
+         """
+         stream = cStringIO(cif_string)
+         return CifParser_new(stream, occupancy_tolerance)
++
++    def parse_oxi_states(self, data):
++        return self._parse_oxi_states(data)
++
++    def parse_magmoms(self, data, lattice=None):
++        return self._parse_magmoms(data, lattice=lattice)
+     
+     """
+     Read symmery number and symbol from .cif file.
+@@ -227,7 +240,7 @@ class CifParser_new(CifParser):
+                 coords_num.append(count)
+             return coords, [Magmom(0)] * len(coords), coords_num  # return dummy magmoms
+ 
+-    def _get_structure(self, data, primitive):
++    def _get_structure(self, data, primitive, symmetrized=False, check_occu=True):
+         """
+         Generate structure from part of the cif.
+         """
+@@ -674,4 +687,4 @@ def get_local_envir(filename):
+     stru = parser.get_structures(primitive=False)[0]
+     symm_number,symm_sybol = parser.get_symme()
+     coord_list,radii = get_local_envir_fromstru(stru)
+-    return symm_number,symm_sybol, coord_list, radii
+\ No newline at end of file
++    return symm_number,symm_sybol, coord_list, radii
+diff --git a/cavd/netinfo.pyx b/cavd/netinfo.pyx
+index b68a33d..5ee405e 100644
+--- a/cavd/netinfo.pyx
++++ b/cavd/netinfo.pyx
+@@ -6,6 +6,7 @@ Wrapper functions to Zeo++ atomic definitons and related functions
+ from libcpp.map cimport map
+ from libcpp.pair cimport pair
+ from libcpp.string cimport string
++include "netinfo.pxd"
+ 
+ #Python definitions for the cdefinitions in .pxd file
+ def initializeRadTable():
+diff --git a/setup_linux.py b/setup_linux.py
+index dacc1b2..d0ced6a 100644
+--- a/setup_linux.py
++++ b/setup_linux.py
+@@ -11,7 +11,7 @@ libdirs = ["libs/Voro++/src", "libs/Zeo++"]
+ runtimedir = os.path.realpath("libs/Zeo++")
+ netstorage_srcfiles = ['cavd/netstorage.pyx' ]
+ netinfo_srcfiles = ['cavd/netinfo.pyx']
+-netio_srcfiles = ['cavd/netio.pyx', 'cavd/netinfo.pyx']
++netio_srcfiles = ['cavd/netio.pyx']
+ graphstorage_srcfiles = ['cavd/graphstorage.pyx']
+ psd_srcfiles = ['cavd/psd.pyx']
+ Voronoicell_srcfiles = ['cavd/voronoicell.pyx']

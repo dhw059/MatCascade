@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_NaLi2ScF6
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   5.33257788
+_cell_length_b   5.33236189
+_cell_length_c   5.73930219
+_cell_angle_alpha   62.30786588
+_cell_angle_beta   62.30829654
+_cell_angle_gamma   59.98970534
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   NaLi2ScF6
+_chemical_formula_sum   'Na1 Li2 Sc1 F6'
+_cell_volume   119.25209714
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Na  Na0  1  0.80912781  0.80915217  0.57247822  1
+  Li  Li1  1  0.52480394  0.52473351  0.42558670  1
+  Li  Li2  1  0.02206142  0.02226084  0.93364883  1
+  Sc  Sc3  1  0.31777264  0.31774842  0.04672169  1
+  F  F4  1  0.59097566  0.24657360  0.24330514  1
+  F  F5  1  0.24659002  0.91908607  0.24343058  1
+  F  F6  1  0.91904595  0.59079367  0.24344364  1
+  F  F7  1  0.37213604  0.71862941  0.76892766  1
+  F  F8  1  0.71861481  0.14041455  0.76882322  1
+  F  F9  1  0.14046871  0.37220876  0.76883531  1

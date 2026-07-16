@@ -1,0 +1,22 @@
+# Release checklist
+
+- [x] Frozen funnel counts documented.
+- [x] 1,251-node candidate inventory included.
+- [x] 124 canonical candidates and CIFs included.
+- [x] Strict final 97/27 split independently reconstructed.
+- [x] Final 97 CIFs included.
+- [x] Processed transport, E/F/S, and BVSE validation included.
+- [x] Machine-local paths stripped from released data.
+- [x] API keys, tokens, checkpoints, raw trajectories, and VASP outputs excluded.
+- [x] Every data/figure artifact checksummed.
+- [x] Unit and cross-file integrity tests included.
+- [x] Processed E/F/S, BVSE, and CIF results independently recomputed in CI.
+- [x] Upstream source revisions and known external-artifact digests recorded.
+- [x] CAVD/BVSE compatibility patches frozen and hashed.
+- [x] MD random-number generator is passed to both velocity initialization and thermostat.
+- [ ] Exact paper-specific L-G-DCNN checkpoint is archived with a digest and access location.
+- [ ] Exact paper-specific DenseGNN checkpoints are archived with digests and access locations.
+- [ ] Final transport-potential public loader identifier and checkpoint access location are approved.
+- [ ] Repository owner chooses a public software/data license.
+- [ ] Manuscript DOI/citation updated after acceptance.
+- [ ] Remote repository visibility changed from private only when authors approve.

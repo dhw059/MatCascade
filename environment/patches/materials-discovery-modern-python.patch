@@ -1,0 +1,141 @@
+diff --git a/BVAnalysis.py b/BVAnalysis.py
+index 3c72167..04315b6 100644
+--- a/BVAnalysis.py
++++ b/BVAnalysis.py
+@@ -401,7 +401,7 @@ class BVAnalysis(object):
+         struct = scipy.ndimage.generate_binary_structure(3,3)
+         lw,num=measurements.label(region,structure=struct)
+         sliced = measurements.find_objects(lw)
+-        connectnumber=np.zeros(num,dtype=np.int)
++        connectnumber=np.zeros(num,dtype=int)
+         if(num > 0):
+             for index,slic in enumerate(sliced):
+                 for i in range(len(slic)):
+diff --git a/Structure.py b/Structure.py
+index 08db3cc..29ed6f2 100644
+--- a/Structure.py
++++ b/Structure.py
+@@ -233,7 +233,7 @@ class Structure(object):
+     def GetNeighbors(self,centre,r):  
+         return self.__KDtree.query_ball_point(centre, r)
+     def GetKNeighbors(self,centre,kn):  
+-        return self.__KDtree.query(centre, kn,p=2,n_jobs=-1)
++        return self.__KDtree.query(centre, kn, p=2, workers=-1)
+     def FracPosToCartPos(self,FracPos):
+         #pos=self.__ABC[0]*FracPos[0]+self.__ABC[1]*FracPos[1]+self.__ABC[2]*FracPos[2]
+         pos=np.dot(FracPos,self.__ABC)
+diff --git a/cavd_bvse/cal_all_paths.py b/cavd_bvse/cal_all_paths.py
+index 747dfbb..433367c 100644
+--- a/cavd_bvse/cal_all_paths.py
++++ b/cavd_bvse/cal_all_paths.py
+@@ -143,15 +143,15 @@ class MigrationPaths(object):
+                                     path_phase[2] += self.Mignet[path[i]][path[i + 1]]['phase2'][2]
+ 
+                             a = True  # a用来判断是否含义晶格位点
+-                            path_voidlabel = [self.Mignet.node[path[0]]["label"]]
++                            path_voidlabel = [self.Mignet.nodes[path[0]]["label"]]
+                             for i in range(1, len(path)-1):
+-                                lab = self.Mignet.node[path[i]]["label"]
++                                lab = self.Mignet.nodes[path[i]]["label"]
+                                 if lab not in self.labels:
+                                     path_voidlabel.append(lab)
+                                 else:
+                                     a = False
+                                     break
+-                            path_voidlabel.append(self.Mignet.node[path[-1]]["label"])
++                            path_voidlabel.append(self.Mignet.nodes[path[-1]]["label"])
+                             temppath['path_voidlabel'] = path_voidlabel
+                             temppath['path_voidid'] = path
+                             temppath['path_phase'] = path_phase
+@@ -206,13 +206,8 @@ class MigrationPaths(object):
+         for point_of_p in p:
+             point_temp = [0.0, 0.0, 0.0]
+             for i in range(len(point_temp)):
+-                if point_of_p[i] < 0:
+-                    point_temp[i] = (point_of_p[i]+1)*(self.energy.shape[i]-1)
+-                elif point_of_p[i] < 1:
+-                    point_temp[i] = point_of_p[i] * (self.energy.shape[i]-1)
+-                else:
+-                    point_temp[i] = (point_of_p[i]-1) * (self.energy.shape[i] - 1)
+-            energy_point_temp = self.calpointenergy(point_temp)
++                point_temp[i] = (point_of_p[i] % 1.0) * (self.energy.shape[i] - 1)
++            energy_point_temp = float(np.asarray(self.calpointenergy(point_temp)).ravel()[0])
+             energy_path.append(energy_point_temp)
+         dis_path = [0.0]
+         tol = 0
+@@ -286,6 +281,8 @@ class MigrationPaths(object):
+                 #h = h0 * np.exp(-2.0 * (step - min_iter) / max_iter)  # 逐步衰减步长以减少震荡
+             #else:
+             h = h0
++            if not np.all(np.isfinite(s)):
++                return [[0, 0, 0]]
+             # Calculate forces acting on string
+             d = V.shape
+             s0 = s
+@@ -300,11 +297,17 @@ class MigrationPaths(object):
+             ds_minus = s - np.roll(s, -1, axis=0)
+             ds_plus[0] = (ds_plus[0] - ds_plus[0])
+             ds_minus[-1] = (ds_minus[-1] - ds_minus[-1])
++            norm_plus = la.norm(ds_plus)
++            norm_minus = la.norm(ds_minus)
++            if norm_plus < 1e-12 or norm_minus < 1e-12:
++                return [[0, 0, 0]]
+ 
+             Fpot = edV
+-            Fel = keff * (la.norm(ds_plus) - la.norm(ds0_plus)) * (ds_plus / la.norm(ds_plus))
+-            Fel += keff * (la.norm(ds_minus) - la.norm(ds0_minus)) * (ds_minus / la.norm(ds_minus))
++            Fel = keff * (norm_plus - la.norm(ds0_plus)) * (ds_plus / norm_plus)
++            Fel += keff * (norm_minus - la.norm(ds0_minus)) * (ds_minus / norm_minus)
+             s = s - h * (Fpot + Fel)
++            if not np.all(np.isfinite(s)):
++                return [[0, 0, 0]]
+             # 每次迭代保持两端值保持不变
+             s[0] = s0[0]
+             s[-1] = s0[-1]
+@@ -312,6 +315,8 @@ class MigrationPaths(object):
+             ds = s - np.roll(s, 1, axis=0)
+             ds[0] = (ds[0] - ds[0])
+             ls = np.cumsum(la.norm(ds, axis=1))
++            if (not np.all(np.isfinite(ls))) or ls[-1] < 1e-12:
++                return [[0, 0, 0]]
+             ls = ls / ls[-1]
+             fi = interp1d(ls, s, axis=0)
+             s = fi(g1)
+@@ -399,4 +404,3 @@ class MigrationPaths(object):
+                     f.write(str(j)+"\t"+str(self.__paths[i][j][0])+'  ' + str(self.__paths[i][j][1])+'  '
+                             + str(self.__paths[i][j][2]) + '\t' + str(self.__pathsenergy[i][j][0])+'  '
+                             + str(self.__pathsenergy[i][j][1])+'\n ')
+-
+diff --git a/cavd_bvse/mergecluster.py b/cavd_bvse/mergecluster.py
+index 5c584ca..64a8467 100644
+--- a/cavd_bvse/mergecluster.py
++++ b/cavd_bvse/mergecluster.py
+@@ -218,8 +218,8 @@ class MergeCluster(object):
+             for e in pair_voids:
+                 graph_clusters.add_edge(e[0], e[1])
+             queue_clusters = []
+-            for sc in nx.connected_component_subgraphs(graph_clusters):
+-                queue_clusters.append(list(sc.nodes))
++            for component in nx.connected_components(graph_clusters):
++                queue_clusters.append(list(component))
+             while queue_clusters:
+                 subv_in = queue_clusters.pop(0)
+                 subv_out = []
+@@ -248,8 +248,8 @@ class MergeCluster(object):
+                         graph_subvout = nx.Graph()
+                         for e in pair_subvout:
+                             graph_subvout.add_edge(e[0], e[1])
+-                        for sc in nx.connected_component_subgraphs(graph_subvout):
+-                            queue_clusters.append(list(sc.nodes))
++                        for component in nx.connected_components(graph_subvout):
++                            queue_clusters.append(list(component))
+         #print("间隙簇的个数为", len(self._clusters))
+         #print(self._clusters)
+ 
+@@ -431,4 +431,4 @@ class MergeCluster(object):
+             for void_id in cluster:
+                 cluster_temp.append({"void_id": void_id, "void_coord": self._voids[void_id].coord})
+             clusters.append(cluster_temp)
+-        return clusters
+\ No newline at end of file
++        return clusters

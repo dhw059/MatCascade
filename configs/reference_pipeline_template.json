@@ -1,0 +1,44 @@
+{
+  "source_root": "raw_data/alexandria_screen",
+  "alexandria_chunk_glob": "raw_data/alexandria_chunks/alexandria_*.json.bz2",
+  "outputs_root": "runs/reference_pipeline",
+  "files": {
+    "all_extracted": "alexandria_datasets.json",
+    "filtered_1_hull": "filtered_1_energy_above_hull.json",
+    "filtered_2_band_gap": "filtered_2_band_gap.json",
+    "filtered_3_redox": "filtered_3_band_gap_red_oxi.json",
+    "filtered_3_redox_elastic": "filtered_3_band_gap_red_oxi_add_bulk_shear.json",
+    "filtered_4_redox_rigorous": "filtered_4_redox_rigorous.json",
+    "filtered_5_elements": "filtered_5_elements.json",
+    "filtered_6_elastic": "filtered_6_elastic.json",
+    "bulk_predictions": "predict_elastic/bulk.json",
+    "shear_predictions": "predict_elastic/shear.json",
+    "candidate_matrix_1251": "candidate_matrix_1251.json",
+    "candidate_cifs_1251": "cifs_1251",
+    "final_cifs": "cifs_final",
+    "mattersim_md_root": "md_1251",
+    "mattersim_diffusion_csv": "md_1251/diffusion_coefficients.csv",
+    "mattersim_conductivity_csv": "md_1251/conductivity.csv",
+    "final_conductivity_csv": "conductivity124.csv",
+    "final_filter_json": "filter_124.json",
+    "final_filter_xlsx": "filter_124.xlsx",
+    "validation_dir": "validation"
+  },
+  "thresholds": {
+    "energy_above_hull_max_eV_atom": 0.1,
+    "band_gap_ind_min_eV": 2.0,
+    "reduction_potential_max_V": 1.0,
+    "oxidation_potential_min_V": 3.0,
+    "bulk_modulus_max_GPa": 100.0,
+    "shear_modulus_max_GPa": 100.0
+  },
+  "excluded_elements": ["Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu"],
+  "md": {
+    "time_step_fs": 2.0,
+    "dump_frequency_steps": 100,
+    "fit_start_fraction": 0.3,
+    "fit_stop_fraction": 0.8,
+    "legacy_diffusion_scale": 5.0,
+    "conductivity_unit_factor": 10.0
+  }
+}

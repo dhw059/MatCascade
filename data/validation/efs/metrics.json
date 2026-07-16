@@ -1,0 +1,19 @@
+{
+  "n_structures": 916,
+  "n_failed_predictions": 0,
+  "n_force_components": 1470372,
+  "n_stress_components": 5496,
+  "energy_mae_eV_atom": 0.009405816376146552,
+  "energy_rmse_eV_atom": 0.015827724672284525,
+  "force_component_mae_eV_A": 0.02291126701883822,
+  "force_component_rmse_eV_A": 0.044781775156234487,
+  "stress_component_mae_eV_A3": 0.0005611536255858325,
+  "stress_component_rmse_eV_A3": 0.0014554293830486681,
+  "level_counts": {
+    "md_300K_trajectory": 441,
+    "strain_300K_final_frame": 379,
+    "highT_mlp_trajectory": 96
+  },
+  "elapsed_s": 157.1733798980713,
+  "model_label": "manuscript_transport_mlp"
+}

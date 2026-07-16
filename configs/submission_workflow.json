@@ -1,0 +1,29 @@
+{
+  "release": "matcascade-submission-2026-07-16",
+  "screening_counts": {
+    "generated": 30364908,
+    "formation_energy": 5068744,
+    "static_properties": 14596,
+    "electrochemical_mechanical": 1251,
+    "transport_prescreen": 124,
+    "final_pass": 97,
+    "final_fail": 27
+  },
+  "thresholds": {
+    "formation_energy_max_eV_atom": 1.0,
+    "energy_above_hull_max_eV_atom": 0.1,
+    "li_atomic_fraction_min": 0.1,
+    "band_gap_min_eV": 2.0,
+    "reduction_potential_max_V": 1.0,
+    "oxidation_potential_min_V": 3.0,
+    "bulk_modulus_max_GPa": 100.0,
+    "shear_modulus_max_GPa": 100.0,
+    "final_conductivity_strictly_greater_than_mS_cm": 0.1
+  },
+  "excluded_elements": [
+    "Ac", "Th", "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr",
+    "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu"
+  ],
+  "canonical_final_field": "conductivity_300K_mS_cm",
+  "final_rule": "conductivity_300K_mS_cm > 0.1"
+}

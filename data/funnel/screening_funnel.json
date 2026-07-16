@@ -1,0 +1,41 @@
+{
+  "stages": [
+    {
+      "order": 1,
+      "stage": "generated_space",
+      "candidate_count": 30364908,
+      "criterion": "Alex/ICSD-derived prototype expansion"
+    },
+    {
+      "order": 2,
+      "stage": "formation_energy_screen",
+      "candidate_count": 5068744,
+      "criterion": "predicted formation energy < 1 eV/atom"
+    },
+    {
+      "order": 3,
+      "stage": "static_property_screen",
+      "candidate_count": 14596,
+      "criterion": "Ehull <= 0.1 eV/atom; Li fraction > 0.1; band gap > 2 eV"
+    },
+    {
+      "order": 4,
+      "stage": "electrochemical_mechanical_screen",
+      "candidate_count": 1251,
+      "criterion": "reduction < 1 V; oxidation > 3 V; availability/cost; KVRH and GVRH < 100 GPa"
+    },
+    {
+      "order": 5,
+      "stage": "transport_prescreen",
+      "candidate_count": 124,
+      "criterion": "300 K MLP-MD transport pre-screen and trajectory checks"
+    },
+    {
+      "order": 6,
+      "stage": "final_conductivity_consensus",
+      "candidate_count": 97,
+      "criterion": "conductivity_300K_mS_cm > 0.1"
+    }
+  ],
+  "final_below_threshold": 27
+}

@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_NaLi2LaBr6
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   7.23769362
+_cell_length_b   7.23712083
+_cell_length_c   7.76008669
+_cell_angle_alpha   62.19989854
+_cell_angle_beta   62.20522162
+_cell_angle_gamma   60.00068935
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   NaLi2LaBr6
+_chemical_formula_sum   'Na1 Li2 La1 Br6'
+_cell_volume   296.62182461
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Na  Na0  1  0.81207814  0.81210450  0.56369466  1
+  Li  Li1  1  0.51457188  0.51449768  0.45645068  1
+  Li  Li2  1  0.01289562  0.01284798  0.96135647  1
+  La  La3  1  0.31752678  0.31749345  0.04744025  1
+  Br  Br4  1  0.61948972  0.24269696  0.24744223  1
+  Br  Br5  1  0.24272743  0.89034837  0.24742326  1
+  Br  Br6  1  0.89041306  0.61956044  0.24737633  1
+  Br  Br7  1  0.38004811  0.74250900  0.74797834  1
+  Br  Br8  1  0.74242090  0.12946941  0.74799976  1
+  Br  Br9  1  0.12942537  0.38007320  0.74803902  1

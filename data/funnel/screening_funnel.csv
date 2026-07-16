@@ -1,0 +1,7 @@
+order,stage,candidate_count,criterion
+1,generated_space,30364908,Alex/ICSD-derived prototype expansion
+2,formation_energy_screen,5068744,predicted formation energy < 1 eV/atom
+3,static_property_screen,14596,Ehull <= 0.1 eV/atom; Li fraction > 0.1; band gap > 2 eV
+4,electrochemical_mechanical_screen,1251,reduction < 1 V; oxidation > 3 V; availability/cost; KVRH and GVRH < 100 GPa
+5,transport_prescreen,124,300 K MLP-MD transport pre-screen and trajectory checks
+6,final_conductivity_consensus,97,conductivity_300K_mS_cm > 0.1

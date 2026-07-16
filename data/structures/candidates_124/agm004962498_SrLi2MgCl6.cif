@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_SrLi2MgCl6
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   6.66745594
+_cell_length_b   6.66762856
+_cell_length_c   7.19823212
+_cell_angle_alpha   62.39541542
+_cell_angle_beta   62.38117359
+_cell_angle_gamma   59.97048645
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   SrLi2MgCl6
+_chemical_formula_sum   'Sr1 Li2 Mg1 Cl6'
+_cell_volume   234.04946239
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Sr  Sr0  1  0.81212782  0.81231551  0.56323139  1
+  Li  Li1  1  0.52286895  0.52297019  0.43105528  1
+  Li  Li2  1  0.01503135  0.01527033  0.95514836  1
+  Mg  Mg3  1  0.32167214  0.32163371  0.03485807  1
+  Cl  Cl4  1  0.58506185  0.24872435  0.24268946  1
+  Cl  Cl5  1  0.24871539  0.92342587  0.24268105  1
+  Cl  Cl6  1  0.92341426  0.58480251  0.24297268  1
+  Cl  Cl7  1  0.36892838  0.72412760  0.76758839  1
+  Cl  Cl8  1  0.72426242  0.13918758  0.76762875  1
+  Cl  Cl9  1  0.13951445  0.36914335  0.76734758  1
